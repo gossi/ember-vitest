@@ -1,4 +1,6 @@
 import { setApplication, resumeTest, pauseTest } from "@ember/test-helpers";
+import { renderComponent } from '@ember/renderer';
+import { page } from '@vitest/browser/context'
 
 // https://vitest.dev/guide/test-context.html#extend-test-context
 import { test as baseTest } from "vitest";
@@ -95,3 +97,19 @@ export const applicationTest = baseTest.extend({
     { auto: true },
   ],
 });
+
+export function render(template) {
+  const parentElement = document.body;
+  const target = parentElement.appendChild(document.createElement('div'));
+
+  const result = renderComponent(template, { into: target });
+
+  return {
+    parentElement,
+    container: target,
+    locator: page.elementLocator(target),
+    destroy: () => {
+      result.destroy();
+    }
+  }
+}

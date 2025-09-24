@@ -22,7 +22,8 @@
     "lint": "prettier . --check",
     "lint:fix": "prettier . --write",
     "test": "vitest run --browser.headless",
-    "test:dev": "vitest"
+    "test:dev": "vitest",
+    "test:ui": "vitest --browser.provider=preview --no-browser.headless --browser.name=chrome"
   },
   "dependencies": {
     "ember-strict-application-resolver": "^0.1.0"
@@ -38,9 +39,10 @@
     "@rollup/plugin-babel": "^6.0.4",
     "@testing-library/dom": "^10.4.1",
     "@vitest/browser": "^3.2.4",
+    "@vitest/ui": "^3.2.4",
     "babel-plugin-ember-template-compilation": "^3.0.1",
     "decorator-transforms": "^2.3.0",
-    "ember-source": "^6.7.0",
+    "ember-source": "^6.8.0-beta.3",
     "prettier": "^3.6.2",
     "prettier-plugin-ember-template-tag": "^2.1.0",
     "release-plan": "^0.17.0",

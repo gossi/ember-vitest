@@ -5,7 +5,7 @@ import { babel } from "@rollup/plugin-babel";
 
 export default defineConfig({
   test: {
-    include: ["tests/**/*-test.{gjs,gts}"],
+    include: ["tests/**/*.test.{gjs,gts}"],
     maxConcurrency: 1,
     browser: {
       provider: "webdriverio",
@@ -28,6 +28,7 @@ export default defineConfig({
       "ember-source/@ember/service/index.js",
       "ember-source/@ember/template-factory/index.js",
       "ember-source/@ember/component/template-only.js",
+      "ember-source/@ember/renderer/index.js",
       "ember-source/@glimmer/tracking/index.js",
     ],
   },
